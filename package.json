@@ -1,0 +1,18 @@
+{
+  "name": "modeling-vote",
+  "version": "1.0.0",
+  "description": "A secure, editorial voting experience for modeling competitions.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@libsql/client": "^0.17.4",
+    "express": "^5.2.1"
+  }
+}
