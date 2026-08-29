@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11110f" />
+    <meta name="description" content="Vote for the next face of modeling." />
+    <title>Modeling Vote — The next face is yours to choose</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body onload="import('/app.js')">
+    <div class="grain" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="/male" aria-label="Modeling Vote home">
+        <span class="brand-mark">MV</span>
+        <span>MODELING<br /><em>VOTE</em></span>
+      </a>
+      <nav class="route-nav" aria-label="Competition routes">
+        <a href="/male" data-route="male">Male <span>04</span></a>
+        <a href="/female" data-route="female">Female <span>04</span></a>
+      </nav>
+      <div class="header-meta">
+        <span class="live-dot"></span>
+        <span>ROUND 01 / LIVE</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE PEOPLE'S RUNWAY <span>2026</span></div>
+        <div class="hero-copy">
+          <h1>THE NEXT<br /><span>FACE</span> IS<br />YOURS.</h1>
+          <div class="hero-aside">
+            <p>Four fresh faces. One category. Your vote decides who moves forward.</p>
+            <div class="scroll-cue"><span class="scroll-line"></span> SCROLL TO VOTE</div>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <div><strong id="routeLabel">MALE DIVISION</strong><span>CAST YOUR VOTE BELOW</span></div>
+          <div class="hero-number">01<span>/02</span></div>
+        </div>
+      </section>
+
+      <section class="competition" id="vote">
+        <div class="section-intro">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> THE SHORTLIST</div>
+            <h2>MAKE IT<br /><i>COUNT.</i></h2>
+          </div>
+          <div class="intro-note">
+            <span class="lock-icon">⊙</span>
+            <p>One vote per device<br /><strong>per division.</strong></p>
+          </div>
+        </div>
+        <div class="vote-window-bar" id="voteWindowBar" role="status"></div>
+        <div class="contestant-grid" id="contestantGrid" aria-live="polite">
+          <div class="loading-card">Loading the shortlist<span>...</span></div>
+        </div>
+      </section>
+
+      <section class="results-section">
+        <div class="results-heading">
+          <div class="eyebrow"><span class="eyebrow-line"></span> LIVE PULSE</div>
+          <h2>THE<br /><i>LEADERS.</i></h2>
+          <p>Votes are tallied in real time. The shortlist changes when you do.</p>
+        </div>
+        <div class="leaderboard" id="leaderboard" aria-live="polite"></div>
+      </section>
+
+      <section class="switch-banner">
+        <div class="switch-kicker">TWO DIVISIONS / ONE STAGE</div>
+        <h2>SEE THE OTHER<br /><i>SHORTLIST.</i></h2>
+        <a class="outline-button" id="otherRoute" href="/female">VIEW FEMALE DIVISION <span>↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="brand"><span class="brand-mark">MV</span><span>MODELING<br /><em>VOTE</em></span></div>
+      <span>BUILT FOR THE BOLD / 2026</span>
+      <span>ONE DEVICE. ONE VOICE.</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="vote-dialog" id="voteDialog">
+      <button class="dialog-close" id="dialogClose" aria-label="Close vote dialog">×</button>
+      <div class="dialog-image-wrap"><img id="dialogImage" alt="" /></div>
+      <div class="dialog-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CONFIRM YOUR CHOICE</div>
+        <h2 id="dialogName">Candidate name</h2>
+        <p>Your vote for <strong id="dialogHandle">@handle</strong> will be counted in the <span id="dialogCategory">division</span> division.</p>
+        <button class="primary-button" id="confirmVote">LOCK IN MY VOTE <span>→</span></button>
+        <small>Votes are protected and can only be submitted once per device in each division.</small>
+      </div>
+    </dialog>
+  </body>
+</html>

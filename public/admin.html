@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modeling Vote — Admin Control</title>
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body onload="import('/admin.js')">
+    <main class="admin-shell">
+      <header class="admin-header">
+        <a class="brand" href="/male"><span class="brand-mark">MV</span><span>MODELING<br /><em>VOTE</em></span></a>
+        <span class="admin-label">PRIVATE CONTROL ROOM</span>
+      </header>
+      <section class="admin-intro">
+        <div class="eyebrow">ROUND 01 / CONTROL</div>
+        <h1>OPEN THE<br /><i>STAGE.</i></h1>
+        <p>Open a server-controlled voting window. The public routes stay locked until you activate them.</p>
+      </section>
+      <section class="control-panel">
+        <div class="auth-block" id="authBlock">
+          <label for="adminKey">ADMIN KEY</label>
+          <div class="key-row">
+            <input id="adminKey" type="password" autocomplete="off" placeholder="Enter your deployment secret" />
+            <button class="button" id="unlockButton">UNLOCK</button>
+          </div>
+          <small>The key is kept in this browser tab only and is never stored in the database.</small>
+        </div>
+        <div class="dashboard hidden" id="dashboard">
+          <div class="status-card" id="statusCard"></div>
+          <div class="open-controls">
+            <div>
+              <label for="lockMinutes">LOCK PERIOD</label>
+              <div class="duration-input"><input id="lockMinutes" type="number" min="1" max="10080" value="1440" /><span>MINUTES</span></div>
+              <small>During this period, clearing the cookie will not create a new vote opportunity from the same device signal.</small>
+            </div>
+            <div class="action-row">
+              <button class="button button-open" id="openButton">OPEN VOTING <span>↗</span></button>
+              <button class="button button-close" id="closeButton">CLOSE STAGE</button>
+            </div>
+          </div>
+          <div class="metrics" id="metrics"></div>
+          <p class="security-note"><strong>Protection active:</strong> signed HTTP-only device token, database uniqueness, server-side lock ledger, origin checks, and request rate limiting. Device-only enforcement is strong against normal repeat voting; verified accounts or OTP are required for identity-level guarantees.</p>
+        </div>
+        <p class="admin-error" id="error"></p>
+      </section>
+    </main>
+  </body>
+</html>
